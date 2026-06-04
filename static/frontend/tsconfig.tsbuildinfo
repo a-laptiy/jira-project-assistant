@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/domain.ts","./src/main.tsx","./src/store.ts","./src/theme.ts","./src/types.ts","./src/api/bridge.ts","./src/components/confirmdialog.tsx","./src/components/controlpanel.tsx","./src/components/fixdialog.tsx","./src/components/taskstable.tsx","./src/components/teamtab.tsx"],"version":"5.9.3"}

@@ -1,0 +1,23 @@
+{
+  "name": "jira-project-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Atlassian Forge app: Jira Project Assistant — surfaces problematic issues and auto-fixes them.",
+  "main": "src/index.ts",
+  "scripts": {
+    "build:frontend": "npm --prefix static/frontend run build",
+    "install:frontend": "npm --prefix static/frontend install",
+    "build": "npm run install:frontend && npm run build:frontend",
+    "lint": "tsc --noEmit && npm --prefix static/frontend run lint",
+    "deploy": "npm run build && forge deploy",
+    "tunnel": "npm run build && forge tunnel"
+  },
+  "dependencies": {
+    "@forge/api": "^4.0.0",
+    "@forge/resolver": "^1.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0"
+  }
+}
