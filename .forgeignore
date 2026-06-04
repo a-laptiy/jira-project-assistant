@@ -1,0 +1,12 @@
+# Only the built Custom UI bundle (static/frontend/dist) needs to ship.
+# Keep the frontend toolchain + sources out of the Forge upload.
+static/frontend/node_modules
+static/frontend/src
+static/frontend/public
+static/frontend/index.html
+static/frontend/*.json
+static/frontend/*.ts
+Dockerfile
+docker-compose.yml
+.env
+.env.example

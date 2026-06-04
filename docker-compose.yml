@@ -1,0 +1,43 @@
+services:
+  # Build / deploy / tunnel the Forge app from inside a container.
+  #
+  # Usage:
+  #   docker compose run --rm forge forge login        # one-time auth
+  #   docker compose run --rm forge forge deploy
+  #   docker compose run --rm --service-ports forge forge tunnel
+  forge:
+    build: .
+    image: jira-project-assistant:dev
+    environment:
+      # Required for non-interactive `forge login` / CI deploys.
+      # Create a token at https://id.atlassian.com/manage-profile/security/api-tokens
+      FORGE_EMAIL: ${FORGE_EMAIL:-}
+      FORGE_API_TOKEN: ${FORGE_API_TOKEN:-}
+    volumes:
+      # Live-mount the source so edits + builds are reflected immediately.
+      - .:/app
+      - /app/node_modules
+      - /app/static/frontend/node_modules
+      # Persist Forge CLI credentials/state between runs.
+      - forge-home:/root/.forge
+    ports:
+      # forge tunnel default port range.
+      - "8000:8000"
+    stdin_open: true
+    tty: true
+
+  # Standalone preview of the Custom UI bundle (no Forge bridge).
+  # Useful for inspecting layout/styles in isolation.
+  frontend-preview:
+    build: .
+    image: jira-project-assistant:dev
+    command: ["npm", "--prefix", "static/frontend", "run", "preview"]
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/static/frontend/node_modules
+    ports:
+      - "3000:3000"
+
+volumes:
+  forge-home:
